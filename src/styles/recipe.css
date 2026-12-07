@@ -1,0 +1,113 @@
+/* Recipe details: the expandable panel under a meal, plus its tags and links. */
+.recipe {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+
+.recipe summary {
+  cursor: pointer;
+  color: var(--color-text-soft);
+  padding: 0.25rem 0;
+}
+
+.recipe h3 {
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.recipe-thumb {
+  width: 100%;
+  max-width: 240px;
+  border-radius: var(--radius-sm);
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.recipe-ingredients {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.recipe-instructions {
+  white-space: pre-line;
+  margin: 0;
+}
+
+.recipe-side {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.recipe-about {
+  margin: 0.5rem 0 0;
+}
+
+.recipe-area {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.recipe-tags li {
+  padding: 0.1rem 0.5rem;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.recipe-links {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Facts an imported recipe brings: description, times, nutrition, allergens. */
+.recipe-description {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.recipe-times,
+.recipe-nutrition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.recipe-times div,
+.recipe-nutrition div {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.recipe-times dt,
+.recipe-nutrition dt {
+  color: var(--color-text-muted);
+}
+
+.recipe-times dd,
+.recipe-nutrition dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.recipe-extras p {
+  margin: 0.5rem 0 0;
+}
+
+.recipe-provenance {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,41 @@
+/* Button variants that are not tied to one feature. */
+.button-link {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--color-surface-muted);
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.link-button:hover:not(:disabled) {
+  background: none;
+}
+
+/* Two-step confirmation before a destructive action. */
+.confirm-clear {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.confirm-clear .danger {
+  background: var(--color-danger-strong);
+  color: var(--color-surface);
+  border-color: var(--color-danger-strong);
+}

@@ -1,0 +1,262 @@
+/* Search: filters, the tag input for exclusions, the search form and idea chips. */
+
+.box-recipes {
+  margin-bottom: 1.5rem;
+}
+
+.box-recipes h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.box-form {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 36rem;
+  margin-top: 0.75rem;
+}
+
+.box-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.box-form input,
+.box-form textarea {
+  font: inherit;
+  color: var(--color-text);
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.filters {
+  margin-bottom: 1rem;
+}
+
+.filter-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.excluded-warning {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-danger-text);
+}
+
+.tag-input label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.tag-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.tag-field:focus-within {
+  border-color: var(--color-text-muted);
+}
+
+.tag-field input {
+  flex: 1;
+  min-width: 10rem;
+  border: none;
+  outline: none;
+  font: inherit;
+  padding: 0.25rem 0;
+  background: transparent;
+}
+
+.tags {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.25rem 0.1rem 0.6rem;
+  background: var(--color-danger-chip);
+  color: var(--color-danger-text);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+}
+
+.tag button {
+  border: none;
+  background: transparent;
+  padding: 0 0.35rem;
+  color: inherit;
+  line-height: 1;
+}
+
+.search-form label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.search-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.search-field {
+  flex: 1;
+}
+
+.search-kind {
+  flex: 0 0 9rem;
+}
+
+.search-row input,
+.search-row select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.search-ideas {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.idea {
+  margin-right: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+}
+
+/* Recipe box: the import panel and the edit form. */
+.box-notice {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
+  font-size: 0.875rem;
+}
+
+.box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.box-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.box-form legend {
+  padding: 0 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.box-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+}
+
+.box-form select {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.box-form-error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: 0.875rem;
+}
+
+.import-results {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+
+.import-result {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+}
+
+.import-result[data-status="error"] {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.import-result[data-status="imported"] {
+  border-color: var(--color-success-strong);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.import-result ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.import-candidates {
+  list-style: none;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+  max-height: 18rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.import-candidates label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  color: var(--color-text);
+}
+
+.import-paste textarea {
+  width: 100%;
+  font: inherit;
+  margin-top: 0.4rem;
+}
