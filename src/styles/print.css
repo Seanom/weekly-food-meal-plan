@@ -1,0 +1,115 @@
+/* Printing. Kept last so it can hide and restyle anything above it. */
+
+/*
+ * Comfortable paper margins for the shopping list and recipe cards.
+ * @page covers browsers that honour it; padding on .app still applies when
+ * the print dialog sets Margins to None (which ignores @page).
+ */
+@page {
+  margin: 1.5cm;
+}
+
+/* Only shown when printing: recipe cards for every main and side, after the shopping list. */
+.print-recipes {
+  display: none;
+}
+
+/* Print only the shopping list, without ticked items, so it can be taken shopping. */
+@media print {
+  :root,
+  body {
+    background: var(--color-surface);
+  }
+
+  .app {
+    max-width: none;
+    /* Keep inset even if @page margins are overridden in the print dialog. */
+    padding: 1.5cm;
+  }
+
+  .app-header,
+  .view-tabs,
+  .filters,
+  .week-rows,
+  .week-toolbar,
+  .week-buttons,
+  .error,
+  .shopping-actions,
+  .list-view,
+  .tick-note,
+  [role="status"] {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .shopping-list {
+    border: none;
+    padding: 0;
+  }
+
+  .shopping-list li.ticked {
+    display: none;
+  }
+
+  .print-recipes {
+    display: block;
+    break-before: page;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-text-faint);
+    border-radius: var(--radius-md);
+  }
+
+  .print-card h2 {
+    margin: 0.1rem 0 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .print-card h3 {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .print-card-kicker {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+  /* Photo on the left, ingredients on the right; the method follows underneath. */
+  .print-card-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .print-card-image {
+    flex: 0 0 38%;
+    max-width: 38%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .print-card-ingredients {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .print-card-ingredients h3 {
+    margin-top: 0;
+  }
+
+  /* Links are no use on paper. */
+  .print-card .recipe-about {
+    display: none;
+  }
+}

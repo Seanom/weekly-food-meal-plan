@@ -1,0 +1,205 @@
+/* This week: the seven-day grid, the plan view rows, the toolbar, drag and drop, and per-meal controls. */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.day-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+
+.day-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.day-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.week-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.week-toolbar p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.week-toolbar .drag-hint {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.week-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.slot-empty {
+  border: 1px dashed var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.empty-text {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.add-to-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.add-to-day button,
+.move-buttons button,
+.add-to-day select {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+}
+
+/* Move, copy and remove sit together on one row, wrapping only on narrow cards. */
+.add-to-day select {
+  max-width: 8.5rem;
+}
+
+.move-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+/* Move, copy and remove are tucked behind an Options button. */
+.options-toggle {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.options-panel {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.swap-actions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.swap-actions button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.added-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-success-strong);
+}
+
+/* The note is always in the page so screen readers announce it, but takes no room when empty. */
+.added-note:empty {
+  display: none;
+}
+
+.fill-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Dragging dishes between days on This week. */
+.meal-main[draggable="true"],
+.side-card[draggable="true"] {
+  cursor: grab;
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
+.drop-over {
+  outline: 2px dashed var(--color-focus);
+  outline-offset: 2px;
+  background: var(--color-focus-bg);
+}
+
+/* Plan view: one day per full-width row, main and side side by side. */
+.week-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.week-rows .meal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+}
+
+.week-rows .meal--paired {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Main and side share the same card style, so each day reads as two cards. */
+.week-rows .meal-card,
+.week-rows .side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  min-width: 0;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-md);
+}
+
+.week-rows .meal-image,
+.week-rows .side-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+/* Each card and its own controls (add, move, swap, remove) share one column. */
+.week-rows .meal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.week-rows .meal-swap-both,
+.week-rows .recipe {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  .week-rows .meal--paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

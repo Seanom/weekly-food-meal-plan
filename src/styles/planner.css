@@ -1,0 +1,222 @@
+/* Planner: budget, ingredients to use, the suggested week and its shop table. */
+.planner h2 {
+  margin: 0 0 0.25rem;
+}
+
+.planner-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.planner-form > button {
+  align-self: flex-start;
+}
+
+.planner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.planner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.planner-field input,
+.planner-field select {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.planner-field input {
+  width: 7rem;
+}
+
+.planner-results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .planner-results {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .cost-summary,
+  .anchor-coverage {
+    grid-column: 1 / -1;
+  }
+}
+
+.cost-summary,
+.planner-menu,
+.planner-shop {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+
+.cost-summary p {
+  margin: 0 0 0.3rem;
+}
+
+.cost-total {
+  font-size: 1.1rem;
+}
+
+.cost-summary.over-budget {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+}
+
+.cost-summary.over-budget .cost-total {
+  color: var(--color-danger-text);
+}
+
+.anchor-coverage {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.anchor-coverage li {
+  padding: 0.15rem 0.6rem;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-soft);
+}
+
+.anchor-coverage li.warn {
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
+}
+
+.planner-menu h3,
+.planner-shop h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.planner-menu ol {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.planner-day {
+  display: grid;
+  grid-template-columns: 6.5rem 2.75rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.day-name {
+  font-weight: 600;
+}
+
+.planner-thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.planner-dish {
+  min-width: 0;
+}
+
+.pantry-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+}
+
+.shop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.shop-table th,
+.shop-table td {
+  text-align: left;
+  padding: 0.35rem 0.4rem;
+  border-top: 1px solid var(--color-divider);
+  vertical-align: middle;
+}
+
+.shop-table thead th {
+  border-top: none;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.shop-table tfoot th,
+.shop-table tfoot td {
+  border-top: 2px solid var(--color-border-subtle);
+  font-weight: 600;
+}
+
+.price-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.price-input input {
+  width: 4.5rem;
+  font: inherit;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.reset-price {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.4rem;
+}
+
+.estimated-badge,
+.shared-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  vertical-align: middle;
+}
+
+.estimated-badge {
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
+}
+
+.shared-badge {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}

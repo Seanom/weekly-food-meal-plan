@@ -1,0 +1,18 @@
+/* Favourites: the heart toggle and the favourite cards. */
+.favourite-button[aria-pressed="true"] {
+  color: var(--color-rose-text);
+  border-color: var(--color-rose-border);
+  background: var(--color-rose-bg);
+}
+
+.favourite-card h2 {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.favourite-card .meal-category {
+  margin: 0 0 0.5rem;
+}
+
+.favourites-empty {
+  color: var(--color-text-muted);
+}

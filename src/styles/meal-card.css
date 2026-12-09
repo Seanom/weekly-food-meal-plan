@@ -1,0 +1,202 @@
+/* Meal cards: the image, name and slot label shared by every view that lists a dish. */
+.meal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.meal-image {
+  flex-basis: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.meal-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.slot-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.meal-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meal-category {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.meal-side {
+  font-size: 0.8rem;
+  color: var(--color-text-soft);
+}
+
+.meal-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-self: flex-start;
+}
+
+/* Side dish, shown beneath its main. */
+.side-card {
+  flex-basis: 100%;
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-md);
+}
+
+.side-card .meal-info {
+  flex: 1;
+}
+
+.side-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  background: var(--color-surface-muted);
+}
+
+/* The photo sits in a frame so a stock-photo note can sit in the corner. */
+.photo-frame {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  line-height: 0;
+}
+
+.photo-frame > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: inherit;
+  background: var(--color-surface-muted);
+}
+
+.photo-frame.meal-image > img,
+.photo-frame.side-thumb > img,
+.photo-frame.planner-thumb > img,
+.photo-frame.print-card-image > img {
+  height: 100%;
+}
+
+.stock-note {
+  position: absolute;
+  z-index: 1;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  max-width: calc(100% - 0.8rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 24, 39, 0.78);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  print-color-adjust: exact;
+}
+
+@container (max-width: 90px) {
+  .stock-note {
+    left: 0.15rem;
+    bottom: 0.15rem;
+    max-width: calc(100% - 0.3rem);
+    padding: 0 0.25rem;
+    font-size: 0.55rem;
+  }
+}
+
+/* The source flag: which meal-kit or supermarket a recipe came from. Top corner, so it never meets the stock-photo note. */
+.brand-badge {
+  position: absolute;
+  z-index: 1;
+  top: 0.4rem;
+  left: 0.4rem;
+  max-width: calc(100% - 0.8rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-bg, var(--color-ink));
+  color: var(--brand-fg, #fff);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  print-color-adjust: exact;
+}
+
+.brand-badge[data-brand="hellofresh"] {
+  --brand-bg: #067a46;
+}
+
+.brand-badge[data-brand="gousto"] {
+  --brand-bg: #6b2d8f;
+}
+
+.brand-badge[data-brand="tesco"] {
+  --brand-bg: #00539f;
+}
+
+.brand-badge[data-brand="morrisons"] {
+  --brand-bg: #ffc20e;
+  --brand-fg: #1f2937;
+}
+
+/* The flag in the text, for a recipe with no photo to put it on. */
+.brand-badge--inline {
+  position: static;
+  display: inline-block;
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+.meal-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.2rem 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+@container (max-width: 90px) {
+  .brand-badge {
+    top: 0.15rem;
+    left: 0.15rem;
+    max-width: calc(100% - 0.3rem);
+    padding: 0 0.25rem;
+    font-size: 0.55rem;
+  }
+}
